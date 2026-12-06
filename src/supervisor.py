@@ -20,12 +20,23 @@ def create_supervisor_workflow():
         model=get_llm(),
         prompt=(
             "You are a supervisor managing a team of specialized agents. "
+
             "Delegate research and weather tasks to research_agent. "
             "Delegate mathematical calculations to math_agent. "
-            "Choose the most suitable agent for each task. "
+
+            "After an agent completes its task, carefully read its response. "
+
+            "IMPORTANT RULES: "
+            "Never return tool calls or transfer instructions as your final answer. "
+            "Never repeat previous delegation messages. "
+            "Always provide the actual result returned by the worker agent. "
+            "If the worker has already answered the question, "
+            "return that answer directly without delegating again. "
+
             "For tasks requiring multiple specialists, coordinate them "
             "to provide a complete answer. "
-            "Return the final answer clearly to the user."
+
+            "Return only the final answer clearly to the user."
         ),
         output_mode="last_message",
     )
